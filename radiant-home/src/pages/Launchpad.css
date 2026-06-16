@@ -1,0 +1,970 @@
+.launchpad-shell {
+  position: relative;
+  min-height: 100%;
+  padding: 16px 18px 96px;
+  overflow: hidden;
+}
+
+.launchpad-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 10%, rgba(70, 215, 244, 0.14), transparent 24%),
+    radial-gradient(circle at 86% 10%, rgba(240, 146, 64, 0.14), transparent 24%),
+    linear-gradient(180deg, #07111d 0%, #10263a 100%);
+  pointer-events: none;
+}
+
+.launchpad-stack {
+  position: relative;
+  z-index: 1;
+}
+
+.launchpad-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(8, 18, 31, 0.98) 0%, rgba(13, 32, 48, 0.99) 100%);
+  box-shadow: 0 28px 90px rgba(2, 8, 23, 0.52);
+}
+
+.launchpad-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(70, 215, 244, 0.08), transparent 28%),
+    radial-gradient(circle at right center, rgba(240, 146, 64, 0.07), transparent 28%);
+  pointer-events: none;
+}
+
+.launchpad-stage__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.launchpad-intel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(250px, 1.15fr) minmax(340px, 1.25fr) minmax(250px, 0.95fr);
+  gap: 14px;
+  padding: 18px 20px 10px;
+}
+
+.launchpad-intel__story,
+.launchpad-intel__map,
+.launchpad-agent {
+  min-width: 0;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(180deg, rgba(12, 28, 43, 0.72) 0%, rgba(7, 18, 31, 0.82) 100%);
+  backdrop-filter: blur(12px);
+}
+
+.launchpad-intel__story {
+  padding: 16px 18px;
+}
+
+.launchpad-intel__eyebrow,
+.launchpad-intel__label,
+.launchpad-agent__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9ccddb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.launchpad-intel__story h2 {
+  margin-top: 10px;
+  color: #f8fafc;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.05;
+  font-family: 'Segoe UI Variable Display', 'Aptos Display', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+}
+
+.launchpad-intel__story p:last-child {
+  margin-top: 10px;
+  color: #d9e5ef;
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+.launchpad-intel__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 215, 244, 0.28);
+  background: linear-gradient(180deg, rgba(70, 215, 244, 0.16), rgba(18, 58, 78, 0.22));
+  color: #dff9ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.launchpad-intel__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(70, 215, 244, 0.16);
+  background: linear-gradient(180deg, rgba(70, 215, 244, 0.22), rgba(18, 58, 78, 0.26));
+}
+
+.launchpad-intel__map {
+  padding: 16px 18px;
+}
+
+.launchpad-intel__flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.launchpad-intel__node {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #ebf3fb;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.launchpad-intel__node--active {
+  transform: translateY(-1px);
+}
+
+.launchpad-intel__dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  box-shadow: 0 0 14px currentColor;
+}
+
+.launchpad-intel__link {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 4px);
+  width: 14px;
+  height: 2px;
+  border-radius: 999px;
+  opacity: 0.9;
+  transform: translateY(-50%);
+}
+
+.launchpad-agent {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.launchpad-agent__avatar {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex: 0 0 auto;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 38%, rgba(70, 215, 244, 0.2), rgba(255, 255, 255, 0.03) 72%);
+  box-shadow: inset 0 0 30px rgba(70, 215, 244, 0.12), 0 0 32px rgba(70, 215, 244, 0.12);
+}
+
+.launchpad-agent__ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 215, 244, 0.24);
+}
+
+.launchpad-agent__ring--outer {
+  inset: 12px;
+}
+
+.launchpad-agent__ring--inner {
+  inset: 24px;
+  border-color: rgba(240, 146, 64, 0.28);
+}
+
+.launchpad-agent__core {
+  position: absolute;
+  inset: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #82e9ff;
+  border: 1px solid rgba(70, 215, 244, 0.34);
+  background: rgba(7, 18, 31, 0.72);
+  box-shadow: 0 0 18px rgba(70, 215, 244, 0.14);
+}
+
+.launchpad-agent__copy h3 {
+  margin-top: 8px;
+  color: #f8fafc;
+  font-size: 20px;
+  line-height: 1.1;
+  font-family: 'Segoe UI Variable Display', 'Aptos Display', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+}
+
+.launchpad-agent__copy p:last-child {
+  margin-top: 8px;
+  color: #d9e5ef;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.launchpad-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.launchpad-brand__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.launchpad-brand__logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.launchpad-brand__title {
+  color: #46d7f4;
+  font-size: clamp(34px, 3vw, 42px);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  font-family: 'Segoe UI Variable Display', 'Aptos Display', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+}
+
+.launchpad-brand__sub {
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+}
+
+.launchpad-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.launchpad-nav__item {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  transition: color 0.18s ease;
+}
+
+.launchpad-nav__item:hover {
+  color: #f8fafc;
+}
+
+.launchpad-stage__body {
+  position: relative;
+  z-index: 1;
+  display: block;
+  align-items: stretch;
+  padding: 8px 14px 8px;
+}
+
+.launchpad-rail {
+  position: relative;
+  min-width: 0;
+  padding: 8px 4px 0;
+  min-height: 276px;
+}
+
+.launchpad-rail__arc {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(0.4px);
+  opacity: 0.85;
+}
+
+.launchpad-rail__arc--right {
+  right: 124px;
+  top: 4px;
+  width: 268px;
+  height: 128px;
+  border: 2px solid rgba(240, 146, 64, 0.32);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow: 0 0 24px rgba(240, 146, 64, 0.14);
+}
+
+.launchpad-tiles {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.launchpad-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 236px;
+  padding: 14px 12px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.launchpad-tile:hover,
+.launchpad-tile--active {
+  transform: translateY(-2px);
+}
+
+.launchpad-glyph {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.launchpad-glyph__orbit {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.launchpad-glyph__orbit--inner {
+  inset: 24px;
+}
+
+.launchpad-glyph__core {
+  position: absolute;
+  inset: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.launchpad-glyph__node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px currentColor;
+}
+
+.launchpad-tile__text {
+  width: 100%;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.launchpad-tile__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #9ac1d6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.launchpad-tile__text h2 {
+  color: #f8fafc;
+  margin-top: 12px;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.15;
+  font-family: 'Segoe UI Variable Display', 'Aptos Display', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+}
+
+.launchpad-tile__text p {
+  margin-top: 4px;
+  color: #cbd5e1;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.launchpad-tile__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+  min-height: 34px;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.launchpad-tile__cta:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.launchpad-overview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 316px;
+  padding: 16px 16px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(70, 215, 244, 0.22);
+  background:
+    linear-gradient(180deg, rgba(9, 29, 45, 0.98) 0%, rgba(10, 24, 37, 0.98) 100%);
+  box-shadow: 0 0 32px rgba(70, 215, 244, 0.08);
+}
+
+.launchpad-overview__kicker,
+.launchpad-overview__label {
+  color: #d1d5db;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.launchpad-overview__divider {
+  width: 100%;
+  height: 1px;
+  margin: 10px 0 14px;
+  background: rgba(70, 215, 244, 0.2);
+}
+
+.launchpad-overview h3 {
+  color: #f8fafc;
+  font-size: clamp(24px, 2.2vw, 31px);
+  line-height: 1.25;
+  font-family: 'Segoe UI Variable Display', 'Aptos Display', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+}
+
+.launchpad-overview__body {
+  margin-top: 12px;
+  color: #e5e7eb;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.launchpad-overview__section {
+  margin-top: 18px;
+}
+
+.launchpad-overview__section ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.launchpad-overview__section li {
+  color: #e5e7eb;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(70, 215, 244, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.launchpad-overview__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.launchpad-overview__chips span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 146, 64, 0.22);
+  background: rgba(240, 146, 64, 0.1);
+  color: #f8fafc;
+  font-size: 11px;
+}
+
+.launchpad-overview__chips--hero {
+  margin-top: 12px;
+}
+
+.launchpad-overview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 0;
+}
+
+.launchpad-overview__primary,
+.launchpad-overview__secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.launchpad-overview__primary {
+  border: 1px solid rgba(79, 209, 187, 0.3);
+  background: rgba(79, 209, 187, 0.16);
+  color: #ecfeff;
+}
+
+.launchpad-overview__primary:hover {
+  background: rgba(79, 209, 187, 0.24);
+}
+
+.launchpad-overview__secondary {
+  border: 1px solid rgba(240, 146, 64, 0.22);
+  background: rgba(240, 146, 64, 0.1);
+  color: #fff7ed;
+}
+
+.launchpad-overview__secondary:hover {
+  background: rgba(240, 146, 64, 0.16);
+}
+
+.launchpad-overview--bottom {
+  margin: 0 14px 14px;
+}
+
+.launchpad-overview__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.launchpad-overview__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 36%;
+  justify-content: flex-end;
+}
+
+.launchpad-overview__meta span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 215, 244, 0.22);
+  background: rgba(70, 215, 244, 0.09);
+  color: #ecfeff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.launchpad-overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr) minmax(220px, 0.8fr);
+  gap: 18px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.launchpad-overview__lead {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.launchpad-overview__hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 146px;
+}
+
+.launchpad-overview__glyph {
+  flex: 0 0 auto;
+}
+
+.launchpad-overview__glyph .launchpad-glyph {
+  width: 110px;
+  height: 110px;
+  border-radius: 28px;
+}
+
+.launchpad-overview__glyph .launchpad-glyph__orbit {
+  inset: 14px;
+}
+
+.launchpad-overview__glyph .launchpad-glyph__orbit--inner {
+  inset: 28px;
+}
+
+.launchpad-overview__glyph .launchpad-glyph__core {
+  inset: 32px;
+}
+
+.launchpad-overview__copy {
+  min-width: 0;
+}
+
+.launchpad-architecture-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+  background: rgba(2, 8, 23, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.launchpad-architecture-modal__dialog {
+  width: min(1780px, 100%);
+  max-height: calc(100vh - 28px);
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(70, 215, 244, 0.18);
+  background: linear-gradient(180deg, rgba(7, 18, 31, 0.98) 0%, rgba(9, 27, 43, 0.99) 100%);
+  box-shadow: 0 30px 120px rgba(2, 8, 23, 0.58);
+}
+
+.launchpad-architecture-modal__bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.launchpad-architecture-modal__eyebrow {
+  color: #9ccddb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.launchpad-architecture-modal__bar h2 {
+  margin-top: 6px;
+  color: #f8fafc;
+  font-size: 28px;
+  line-height: 1.1;
+  font-family: 'Segoe UI Variable Display', 'Aptos Display', 'Trebuchet MS', sans-serif;
+  font-weight: 700;
+}
+
+.launchpad-architecture-modal__close {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 146, 64, 0.24);
+  background: rgba(240, 146, 64, 0.1);
+  color: #fff7ed;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: background 0.18s ease;
+}
+
+.launchpad-architecture-modal__close:hover {
+  background: rgba(240, 146, 64, 0.16);
+}
+
+.launchpad-architecture-modal__body {
+  height: calc(100vh - 112px);
+  min-height: 860px;
+}
+
+[data-theme="light"] .launchpad-shell::before {
+  background:
+    radial-gradient(circle at 16% 10%, rgba(70, 215, 244, 0.14), transparent 26%),
+    radial-gradient(circle at 86% 10%, rgba(240, 146, 64, 0.1), transparent 24%),
+    linear-gradient(180deg, #edf4fa 0%, #dae7f2 100%);
+}
+
+[data-theme="light"] .launchpad-stage {
+  border-color: rgba(116, 138, 168, 0.24);
+  background: linear-gradient(180deg, rgba(246, 250, 254, 0.98) 0%, rgba(226, 236, 246, 0.99) 100%);
+  box-shadow: 0 24px 80px rgba(112, 144, 176, 0.18);
+}
+
+[data-theme="light"] .launchpad-stage::before {
+  background:
+    radial-gradient(circle at top left, rgba(70, 215, 244, 0.12), transparent 28%),
+    radial-gradient(circle at right center, rgba(240, 146, 64, 0.1), transparent 28%);
+}
+
+[data-theme="light"] .launchpad-stage__header,
+[data-theme="light"] .launchpad-architecture-modal__bar {
+  border-bottom-color: rgba(125, 147, 176, 0.18);
+}
+
+[data-theme="light"] .launchpad-intel__story,
+[data-theme="light"] .launchpad-intel__map,
+[data-theme="light"] .launchpad-agent,
+[data-theme="light"] .launchpad-overview,
+[data-theme="light"] .launchpad-architecture-modal__dialog {
+  border-color: rgba(116, 138, 168, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(237, 244, 250, 0.98) 100%);
+  box-shadow: 0 16px 44px rgba(112, 144, 176, 0.14);
+}
+
+[data-theme="light"] .launchpad-brand__sub,
+[data-theme="light"] .launchpad-nav__item,
+[data-theme="light"] .launchpad-intel__story p:last-child,
+[data-theme="light"] .launchpad-agent__copy p:last-child,
+[data-theme="light"] .launchpad-overview__body,
+[data-theme="light"] .launchpad-overview__section li {
+  color: #4f647b;
+}
+
+[data-theme="light"] .launchpad-intel__story h2,
+[data-theme="light"] .launchpad-agent__copy h3,
+[data-theme="light"] .launchpad-overview h3,
+[data-theme="light"] .launchpad-architecture-modal__bar h2 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .launchpad-intel__node,
+[data-theme="light"] .launchpad-overview__section li,
+[data-theme="light"] .launchpad-overview__meta span,
+[data-theme="light"] .launchpad-overview__chips span {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="light"] .launchpad-intel__node {
+  color: #36536d;
+  border-color: rgba(116, 138, 168, 0.24);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 247, 252, 0.96) 100%);
+}
+
+[data-theme="light"] .launchpad-intel__node--active {
+  box-shadow: 0 10px 22px rgba(112, 144, 176, 0.16) !important;
+}
+
+[data-theme="light"] .launchpad-overview__kicker,
+[data-theme="light"] .launchpad-overview__label,
+[data-theme="light"] .launchpad-architecture-modal__eyebrow,
+[data-theme="light"] .launchpad-intel__eyebrow,
+[data-theme="light"] .launchpad-intel__label,
+[data-theme="light"] .launchpad-agent__label {
+  color: #5d7790;
+}
+
+[data-theme="light"] .launchpad-intel__link {
+  opacity: 0.7;
+}
+
+[data-theme="light"] .launchpad-intel__cta,
+[data-theme="light"] .launchpad-overview__primary {
+  color: #0f3f53;
+  background: linear-gradient(180deg, rgba(70, 215, 244, 0.18), rgba(172, 227, 238, 0.34));
+}
+
+[data-theme="light"] .launchpad-overview__secondary,
+[data-theme="light"] .launchpad-architecture-modal__close {
+  color: #81481d;
+  background: rgba(240, 146, 64, 0.14);
+}
+
+[data-theme="light"] .launchpad-architecture-modal {
+  background: rgba(222, 232, 243, 0.78);
+}
+
+[data-theme="light"] .launchpad-tile__text h2 {
+  color: #f8fafc;
+}
+
+[data-theme="light"] .launchpad-tile__text p {
+  color: #bfd5ea;
+}
+
+[data-theme="light"] .launchpad-tile__index {
+  color: #edf5fb;
+  background: rgba(148, 163, 184, 0.32);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="light"] .launchpad-tile {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 18px 34px rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme="light"] .launchpad-overview__meta span {
+  color: #244663;
+}
+
+[data-theme="light"] .launchpad-overview__chips span {
+  color: #5d3a1f;
+}
+
+@media (max-width: 980px) {
+  .launchpad-nav {
+    display: none;
+  }
+
+  .launchpad-intel {
+    grid-template-columns: 1fr;
+  }
+
+  .launchpad-intel__flow {
+    flex-wrap: wrap;
+  }
+
+  .launchpad-overview__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .launchpad-overview__hero {
+    align-items: flex-start;
+  }
+
+  .launchpad-architecture-modal {
+    padding: 14px;
+  }
+
+  .launchpad-architecture-modal__body {
+    min-height: 520px;
+    height: calc(100vh - 150px);
+  }
+}
+
+@media (max-width: 768px) {
+  .launchpad-shell {
+    padding: 12px 10px 92px;
+  }
+
+  .launchpad-stage__header,
+  .launchpad-stage__body {
+    padding-inline: 10px;
+  }
+
+  .launchpad-intel {
+    padding: 14px 10px 8px;
+  }
+
+  .launchpad-brand__title {
+    font-size: 28px;
+  }
+
+  .launchpad-intel__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .launchpad-tile {
+    min-height: 220px;
+    padding-inline: 8px;
+  }
+
+  .launchpad-tiles {
+    gap: 8px;
+  }
+
+  .launchpad-glyph {
+    width: 74px;
+    height: 74px;
+  }
+
+  .launchpad-glyph__orbit {
+    inset: 9px;
+  }
+
+  .launchpad-glyph__orbit--inner {
+    inset: 19px;
+  }
+
+  .launchpad-glyph__core {
+    inset: 22px;
+  }
+
+  .launchpad-overview {
+    padding: 10px;
+  }
+
+  .launchpad-overview--bottom {
+    margin-inline: 10px;
+  }
+
+  .launchpad-architecture-modal__bar {
+    padding-inline: 14px;
+  }
+
+  .launchpad-architecture-modal__bar h2 {
+    font-size: 22px;
+  }
+
+  .launchpad-overview__header,
+  .launchpad-overview__grid {
+    display: block;
+  }
+
+  .launchpad-overview__meta {
+    max-width: none;
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  .launchpad-overview__section + .launchpad-overview__section {
+    margin-top: 14px;
+  }
+}

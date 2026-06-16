@@ -1,0 +1,371 @@
+.pipelines-page,
+.explorer-page,
+.intake-page {
+  padding: 24px;
+}
+
+.page-header,
+.page-actions,
+.filter-tabs,
+.pipeline-hero,
+.pipeline-hero-metrics,
+.pipeline-board,
+.content-grid,
+.contract-stack,
+.rule-stack,
+.pipeline-card-top,
+.pipeline-route,
+.pipeline-meta,
+.lineage-note,
+.contract-card,
+.rule-code-row {
+  display: flex;
+}
+
+.page-header,
+.pipeline-card-top,
+.rule-code-row {
+  justify-content: space-between;
+}
+
+.page-header,
+.pipeline-card-top,
+.pipeline-route,
+.lineage-note,
+.contract-card,
+.rule-code-row {
+  align-items: center;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.page-sub {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 860px;
+}
+
+.page-actions {
+  gap: 8px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.pipeline-hero,
+.panel,
+.pipeline-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.pipeline-hero {
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(6, 182, 212, 0.14), transparent 28%),
+    linear-gradient(180deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 1));
+}
+
+.pipeline-kicker,
+.panel-kicker {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pipeline-hero-copy h2 {
+  margin-top: 10px;
+  max-width: 760px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.pipeline-hero-copy p,
+.contract-card p,
+.rule-card p {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.pipeline-hero-metrics {
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+}
+
+.lane-metric {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.54);
+}
+
+.lane-metric span,
+.pipeline-lane,
+.meta-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lane-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.filter-tabs {
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-tab--active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.pipeline-board {
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pipeline-card {
+  padding: 18px;
+}
+
+.pipeline-card--bronze {
+  background: linear-gradient(180deg, rgba(53, 30, 11, 0.82), rgba(30, 41, 59, 1));
+}
+
+.pipeline-card--silver {
+  background: linear-gradient(180deg, rgba(10, 51, 31, 0.68), rgba(30, 41, 59, 1));
+}
+
+.pipeline-card--gold {
+  background: linear-gradient(180deg, rgba(63, 46, 7, 0.68), rgba(30, 41, 59, 1));
+}
+
+.pipeline-card h3,
+.panel-title,
+.contract-card h3 {
+  color: var(--text-primary);
+}
+
+.pipeline-status,
+.severity-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pipeline-status--healthy {
+  background: var(--risk-safe-dim);
+  color: var(--risk-safe);
+}
+
+.pipeline-status--watch {
+  background: var(--risk-watchlist-dim);
+  color: var(--risk-watchlist);
+}
+
+.pipeline-route {
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.pipeline-route strong {
+  color: #d7f8ff;
+}
+
+.pipeline-meta {
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.pipeline-meta strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.lineage-note {
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--text-secondary);
+}
+
+.content-grid {
+  gap: 14px;
+}
+
+.panel {
+  flex: 1;
+  padding: 18px;
+}
+
+.panel-title {
+  margin-top: 4px;
+  font-size: 20px;
+}
+
+.contract-stack,
+.rule-stack {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contract-card,
+.rule-card {
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contract-icon {
+  display: inline-flex;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(6, 182, 212, 0.12);
+  color: var(--accent);
+}
+
+.rule-code-row code {
+  color: #d7f8ff;
+}
+
+.severity-pill--high {
+  background: var(--risk-breach-dim);
+  color: var(--risk-breach);
+}
+
+.severity-pill--medium {
+  background: var(--risk-warn-dim);
+  color: var(--risk-warn);
+}
+
+@media (max-width: 980px) {
+  .pipeline-hero,
+  .content-grid {
+    flex-direction: column;
+  }
+
+  .pipeline-hero-metrics {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .pipelines-page,
+  .explorer-page,
+  .intake-page {
+    padding: 16px;
+  }
+
+  .page-header,
+  .page-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pipeline-hero-copy h2 {
+    font-size: 24px;
+  }
+}
+
+[data-theme="light"] .pipeline-hero {
+  background:
+    radial-gradient(circle at top right, rgba(6, 182, 212, 0.12), transparent 32%),
+    linear-gradient(180deg, #f8fcff, #e8f1fb);
+  border-color: #cbd9e8;
+}
+
+[data-theme="light"] .lane-metric,
+[data-theme="light"] .contract-card,
+[data-theme="light"] .rule-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #d6e3ef;
+}
+
+[data-theme="light"] .pipeline-card--bronze {
+  background: linear-gradient(180deg, #fff7ed, #f8fafc);
+  border-color: #f0d4b5;
+}
+
+[data-theme="light"] .pipeline-card--silver {
+  background: linear-gradient(180deg, #effaf4, #f8fafc);
+  border-color: #cce8d5;
+}
+
+[data-theme="light"] .pipeline-card--gold {
+  background: linear-gradient(180deg, #fffbeb, #f8fafc);
+  border-color: #f1e1a7;
+}
+
+[data-theme="light"] .pipeline-route strong,
+[data-theme="light"] .rule-code-row code {
+  color: #0f3b58;
+}
+
+[data-theme="light"] .contract-icon {
+  background: rgba(6, 182, 212, 0.1);
+  color: #0e7490;
+}

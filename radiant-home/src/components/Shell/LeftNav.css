@@ -1,0 +1,129 @@
+.leftnav {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  bottom: var(--bottombar-h);
+  width: var(--nav-width);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 90;
+  transition: width 0.2s ease;
+  padding-bottom: 16px;
+}
+
+.leftnav--collapsed { width: 52px; }
+
+.nav-section {
+  padding: 16px 0 4px;
+}
+
+.nav-section-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  padding: 0 16px 6px;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 16px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  border-left: 2px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  position: relative;
+}
+.nav-item:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.nav-item--active {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 500;
+}
+.nav-item--active .nav-icon { color: var(--accent); }
+
+.nav-icon { flex-shrink: 0; }
+
+.nav-label { flex: 1; }
+
+.nav-badge {
+  background: var(--risk-warn);
+  color: #000;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+/* Back button (Nexus → Portal) */
+.nav-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-back-btn:hover { color: var(--accent); background: var(--accent-dim); }
+
+/* Nexus app header inside nav */
+.nav-nexus-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px 4px;
+}
+.nav-nexus-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.nav-nexus-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Portal note at the bottom of the nav */
+.nav-nexus-note {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  margin: 0 12px;
+  padding: 10px 12px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(6,182,212,0.2);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nav-nexus-note span {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.nav-nexus-sub {
+  color: var(--accent) !important;
+  font-weight: 500;
+}

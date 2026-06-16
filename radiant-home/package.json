@@ -1,0 +1,25 @@
+{
+  "name": "radiant-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "python -m uvicorn api.intake_service:app --app-dir .. --host 127.0.0.1 --port 8008",
+    "tailwind:build": "npx tailwindcss@3.4.17 -i ./src/styles/tailwind.css -o ./src/styles/tailwind.generated.css --config ./tailwind.config.js --minify",
+    "tailwind:watch": "npx tailwindcss@3.4.17 -i ./src/styles/tailwind.css -o ./src/styles/tailwind.generated.css --config ./tailwind.config.js --watch",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0",
+    "recharts": "^2.12.7",
+    "lucide-react": "^0.447.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}

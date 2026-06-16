@@ -1,0 +1,102 @@
+:root {
+  /* Backgrounds */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --bg-elevated: #334155;
+  --bg-input: #0f172a;
+
+  /* Borders */
+  --border: #334155;
+  --border-light: #475569;
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Accents */
+  --accent: #06b6d4;
+  --accent-hover: #0891b2;
+  --accent-dim: rgba(6, 182, 212, 0.12);
+  --accent-2: #a78bfa;
+  --accent-2-dim: rgba(167, 139, 250, 0.12);
+  --accent-3: #f97316;
+
+  /* Status / Risk */
+  --risk-safe: #22c55e;
+  --risk-safe-dim: rgba(34, 197, 94, 0.12);
+  --risk-warn: #f59e0b;
+  --risk-warn-dim: rgba(245, 158, 11, 0.12);
+  --risk-breach: #ef4444;
+  --risk-breach-dim: rgba(239, 68, 68, 0.12);
+  --risk-critical: #7c3aed;
+  --risk-critical-dim: rgba(124, 58, 237, 0.12);
+  --risk-watchlist: #3b82f6;
+  --risk-watchlist-dim: rgba(59, 130, 246, 0.12);
+
+  /* Charts */
+  --chart-1: #06b6d4;
+  --chart-2: #a78bfa;
+  --chart-3: #f97316;
+  --chart-4: #10b981;
+  --chart-5: #f43f5e;
+  --chart-6: #fbbf24;
+
+  /* Layout */
+  --nav-width: 220px;
+  --topbar-h: 56px;
+  --bottombar-h: 64px;
+
+  /* Shape */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.35);
+  --shadow-modal: 0 16px 64px rgba(0,0,0,0.6);
+}
+
+/* Light theme variant */
+[data-theme="light"] {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #e2e8f0;
+  --bg-input: #f8fafc;
+  --border: #e2e8f0;
+  --border-light: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --accent-dim: rgba(6, 182, 212, 0.08);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-modal: 0 16px 64px rgba(0,0,0,0.2);
+}
+
+/* Reset & base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+input, select, textarea { font: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Utility */
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }

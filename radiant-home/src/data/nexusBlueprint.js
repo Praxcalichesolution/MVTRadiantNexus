@@ -1,0 +1,330 @@
+export const RIGHT_ANGLE_TABLES = [
+  {
+    name: 'dbo.RA_Trades',
+    zone: 'Bronze landing',
+    rows: 25,
+    grain: 'One RightAngle deal per row',
+    keys: ['DealId', 'TradeDate', 'Commodity', 'Counterparty', 'Trader', 'Quantity', 'Price', 'TotalValue', 'PnL'],
+    sample: [
+      {
+        DealId: 'RA-TRD-01004',
+        Commodity: 'Gasoline RBOB',
+        DealType: 'Option - Call',
+        BuyOrSell: 'Buy',
+        Counterparty: 'Trafigura LLC',
+        Trader: 'R. Okonkwo',
+        Quantity: '29000',
+        Price: '74.66',
+        Status: 'Settled',
+      },
+      {
+        DealId: 'RA-TRD-01003',
+        Commodity: 'Jet Fuel',
+        DealType: 'Physical Index',
+        BuyOrSell: 'Buy',
+        Counterparty: 'Vitol Inc',
+        Trader: 'C. Delacroix',
+        Quantity: '115000',
+        Price: '107.33',
+        Status: 'Active',
+      },
+    ],
+  },
+  {
+    name: 'dbo.RA_Schedules',
+    zone: 'Bronze landing',
+    rows: 18,
+    grain: 'One movement schedule per deal leg',
+    keys: ['SchedId', 'DealId', 'Pipeline', 'Origin', 'Destination', 'Quantity', 'SchedDate', 'Status'],
+    sample: [
+      {
+        SchedId: 'RA-SCH-02004',
+        DealId: 'RA-TRD-01006',
+        Commodity: 'NGL Propane',
+        Pipeline: 'Explorer Pipeline',
+        Origin: 'Midland TX',
+        Destination: 'Cushing OK Hub',
+        Quantity: '18500',
+        Status: 'Delivered',
+      },
+      {
+        SchedId: 'RA-SCH-02003',
+        DealId: 'RA-TRD-01005',
+        Commodity: 'Crude Oil (Brent)',
+        Pipeline: 'Magellan Midstream',
+        Origin: 'St. James LA',
+        Destination: 'Corpus Christi TX',
+        Quantity: '33000',
+        Status: 'In Transit',
+      },
+    ],
+  },
+  {
+    name: 'dbo.RA_Invoices',
+    zone: 'Bronze landing',
+    rows: 15,
+    grain: 'One invoice per deal / billing event',
+    keys: ['InvoiceId', 'DealId', 'Counterparty', 'InvoiceDate', 'DueDate', 'TotalAmount', 'Currency', 'Status'],
+    sample: [
+      {
+        InvoiceId: 'RA-INV-03004',
+        DealId: 'RA-TRD-01007',
+        Counterparty: 'Motiva Enterprises',
+        Commodity: 'Residual Fuel Oil',
+        TotalAmount: '5894940.75',
+        Currency: 'USD',
+        Status: 'Sent',
+      },
+      {
+        InvoiceId: 'RA-INV-03003',
+        DealId: 'RA-TRD-01006',
+        Counterparty: 'Chevron Products',
+        Commodity: 'NGL Propane',
+        TotalAmount: '3569501.60',
+        Currency: 'USD',
+        Status: 'Approved',
+      },
+    ],
+  },
+  {
+    name: 'dbo.RA_Positions',
+    zone: 'Bronze landing',
+    rows: 8,
+    grain: 'Commodity position snapshot by as-of date',
+    keys: ['PositionId', 'Commodity', 'LongQty', 'ShortQty', 'NetQty', 'AvgPrice', 'MtmValue', 'UnrealizedPnL'],
+    sample: [
+      {
+        PositionId: '4',
+        Commodity: 'Jet Fuel',
+        LongQty: '223000',
+        ShortQty: '108000',
+        NetQty: '115000',
+        MtmValue: '12675300.00',
+        UnrealizedPnL: '247865.20',
+      },
+      {
+        PositionId: '3',
+        Commodity: 'Diesel #2',
+        LongQty: '80500',
+        ShortQty: '51000',
+        NetQty: '29500',
+        MtmValue: '2894745.00',
+        UnrealizedPnL: '-17880.85',
+      },
+    ],
+  },
+  {
+    name: 'dbo.RA_RiskMetrics',
+    zone: 'Bronze landing',
+    rows: 6,
+    grain: 'Trader risk snapshot by as-of date',
+    keys: ['RiskId', 'Trader', 'TradeCount', 'TotalPnL', 'ValueAtRisk', 'RiskLimit', 'Utilization'],
+    sample: [
+      {
+        RiskId: '4',
+        Trader: 'R. Okonkwo',
+        TradeCount: '4',
+        TotalPnL: '99920.85',
+        ValueAtRisk: '445600.00',
+        RiskLimit: '1000000.00',
+        Utilization: '44.56',
+      },
+      {
+        RiskId: '3',
+        Trader: 'C. Delacroix',
+        TradeCount: '4',
+        TotalPnL: '214445.70',
+        ValueAtRisk: '198750.00',
+        RiskLimit: '1000000.00',
+        Utilization: '19.88',
+      },
+    ],
+  },
+]
+
+export const MEDALLION_LAYERS = [
+  {
+    key: 'bronze',
+    title: 'Bronze',
+    tagline: 'Land everything with provenance',
+    status: 'Healthy',
+    records: '72 raw RightAngle records',
+    summary: 'System tables from RightAngle and analyst uploads land here unchanged, tagged with source, batch, file, and document lineage.',
+    entities: ['bronze.rightangle_trade_raw', 'bronze.rightangle_schedule_raw', 'bronze.rightangle_invoice_raw', 'bronze.manual_intake_raw'],
+    rules: ['No destructive transforms', 'Persist file/source lineage', 'Store raw JSON/text payloads'],
+  },
+  {
+    key: 'silver',
+    title: 'Silver',
+    tagline: 'Normalize into business entities',
+    status: 'In design',
+    records: 'Canonical trade, schedule, invoice, position, risk',
+    summary: 'Business rules standardize commodities, counterparties, units, dates, signed quantities, and document classifications.',
+    entities: ['silver.trade', 'silver.schedule', 'silver.invoice', 'silver.position_snapshot', 'silver.risk_snapshot'],
+    rules: ['Join by DealId', 'Normalize units/currency', 'Raise quality issues for orphan records'],
+  },
+  {
+    key: 'gold',
+    title: 'Gold',
+    tagline: 'Activate for modules',
+    status: 'Ready to productize',
+    records: 'Domain marts for MVT, Trader, Credit',
+    summary: 'Module-ready marts expose movement, exposure, and position intelligence without forcing downstream teams to know RightAngle internals.',
+    entities: ['gold.mvt_movement_fact', 'gold.trader_position_mart', 'gold.credit_exposure_mart', 'gold.executive_pipeline_health'],
+    rules: ['Curate by use case', 'Keep lineage back to bronze', 'Refresh on silver publish'],
+  },
+]
+
+export const DOWNSTREAM_PRODUCTS = [
+  {
+    name: 'Radiant MVT',
+    purpose: 'Movement and shipment traceability',
+    marts: ['gold.mvt_movement_fact'],
+    highlights: ['Deal-to-schedule drilldown', 'Pipeline movement status', 'Invoice tie-out by shipment'],
+  },
+  {
+    name: 'Radiant Trader',
+    purpose: 'Desk decision support',
+    marts: ['gold.trader_position_mart'],
+    highlights: ['Net positions by commodity', 'MTM and unrealized P&L', 'Active trades linked to schedules'],
+  },
+  {
+    name: 'Radiant Credit Monitoring',
+    purpose: 'Counterparty exposure monitoring',
+    marts: ['gold.credit_exposure_mart'],
+    highlights: ['Exposure by counterparty', 'Overdue invoices', 'Risk utilization watchlist'],
+  },
+]
+
+export const BUSINESS_RULES = [
+  {
+    code: 'TRADE_SIGN_QTY',
+    severity: 'High',
+    rule: 'Convert Buy/Sell into signed quantity so downstream analytics are consistent.',
+  },
+  {
+    code: 'INV_DUE_AFTER_INVOICE',
+    severity: 'High',
+    rule: 'Flag invoices where DueDate is earlier than InvoiceDate.',
+  },
+  {
+    code: 'VALUE_RECALC_CHECK',
+    severity: 'Medium',
+    rule: 'Compare Quantity * Price against TotalValue or TotalAmount within tolerance.',
+  },
+  {
+    code: 'ORPHAN_SCHEDULE',
+    severity: 'High',
+    rule: 'Schedules without a matching DealId in trades stay out of Gold and open a quality issue.',
+  },
+  {
+    code: 'AI_LOW_CONFIDENCE_REVIEW',
+    severity: 'Medium',
+    rule: 'Excel/PDF uploads below confidence threshold require human approval before Silver publish.',
+  },
+]
+
+export const PIPELINE_CATALOG = [
+  {
+    id: 'PL-RA-001',
+    lane: 'Bronze',
+    name: 'RightAngle -> Bronze Raw Landing',
+    source: 'RightAngle',
+    target: 'bronze.rightangle_*_raw',
+    status: 'healthy',
+    frequency: 'Every 15 min',
+    records: '72',
+    lineage: 'Batch, table, source record key',
+  },
+  {
+    id: 'PL-AI-002',
+    lane: 'Bronze',
+    name: 'Excel/PDF Intake -> Bronze Manual Landing',
+    source: 'Uploads',
+    target: 'bronze.manual_intake_raw',
+    status: 'watch',
+    frequency: 'On demand',
+    records: '12 candidate rows',
+    lineage: 'File, page, row, uploader',
+  },
+  {
+    id: 'PL-SI-003',
+    lane: 'Silver',
+    name: 'RightAngle Normalization',
+    source: 'bronze.rightangle_*',
+    target: 'silver.trade / schedule / invoice / risk',
+    status: 'design',
+    frequency: 'After Bronze batch',
+    records: 'Awaiting publish',
+    lineage: 'DealId + source record key',
+  },
+  {
+    id: 'PL-GO-004',
+    lane: 'Gold',
+    name: 'Module Mart Activation',
+    source: 'silver canonical model',
+    target: 'gold.mvt / trader / credit',
+    status: 'design',
+    frequency: 'After Silver publish',
+    records: 'Awaiting publish',
+    lineage: 'Entity lineage json',
+  },
+]
+
+export const UPLOAD_CHANNELS = [
+  {
+    type: 'Excel',
+    accepted: '.xlsx, .xls, .csv',
+    flow: 'Parse workbook -> detect sheet purpose -> propose tags -> map to canonical entity',
+  },
+  {
+    type: 'PDF',
+    accepted: '.pdf',
+    flow: 'OCR / text extract -> classify document -> propose fields -> route for review',
+  },
+]
+
+export const INTAKE_QUEUE = [
+  {
+    fileName: 'rightangle_adjustments_may.xlsx',
+    type: 'Excel',
+    detectedAs: 'Trade amendment sheet',
+    confidence: '93%',
+    proposedTarget: 'silver.trade',
+    tags: ['RightAngle', 'trade', 'manual override', 'May close'],
+    status: 'Ready for review',
+  },
+  {
+    fileName: 'pipeline_nomination_packet.pdf',
+    type: 'PDF',
+    detectedAs: 'Schedule / movement document',
+    confidence: '88%',
+    proposedTarget: 'silver.schedule',
+    tags: ['schedule', 'pipeline', 'nomination', 'movement'],
+    status: 'Needs approval',
+  },
+  {
+    fileName: 'counterparty_credit_notes.xlsx',
+    type: 'Excel',
+    detectedAs: 'Credit reference data',
+    confidence: '76%',
+    proposedTarget: 'gold.credit_exposure_mart',
+    tags: ['credit', 'counterparty', 'reference'],
+    status: 'Low confidence',
+  },
+]
+
+export const EXPLORER_DOMAINS = [
+  {
+    domain: 'Trade lifecycle',
+    anchor: 'DealId',
+    entities: ['dbo.RA_Trades', 'dbo.RA_Schedules', 'dbo.RA_Invoices'],
+    narrative: 'RightAngle deal, physical movement, and invoice settlement can be explored together from one DealId.',
+  },
+  {
+    domain: 'Position and risk',
+    anchor: 'AsOfDate / Trader / Commodity',
+    entities: ['dbo.RA_Positions', 'dbo.RA_RiskMetrics'],
+    narrative: 'Daily position and risk snapshots can feed trader and credit marts after normalization.',
+  },
+]
