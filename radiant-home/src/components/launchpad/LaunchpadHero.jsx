@@ -4,7 +4,7 @@ import calicheLogo from '../../assets/caliche-logo.png'
 const HERO_STATS = [
   { label: 'Sources', value: '12+', detail: 'Docs, feeds, ERP, ETRM' },
   { label: 'Core', value: 'Nexus', detail: 'Unified AI data layer' },
-  { label: 'Launches', value: '3', detail: 'Trader, MVT, Credit' },
+  { label: 'Launches', value: '4', detail: 'Segment P&L, Trader, Credit, Risk' },
 ]
 
 export default function LaunchpadHero({ onOpenNexus, onExploreArchitecture, onConfigure }) {
@@ -69,7 +69,7 @@ export default function LaunchpadHero({ onOpenNexus, onExploreArchitecture, onCo
 
         <div className="max-w-3xl text-sm leading-7 text-slate-300 md:text-base">
           Nexus ingests fragmented energy data, normalizes it, and launches AI-ready workflows
-          for movement, trading, and credit teams.
+          for segment P&amp;L, trading, credit, and risk teams.
         </div>
       </div>
 

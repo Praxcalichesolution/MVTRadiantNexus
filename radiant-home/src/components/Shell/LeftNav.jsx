@@ -52,7 +52,7 @@ export default function LeftNav() {
           {!navCollapsed && (
             <div className="nav-nexus-header">
               <span className="nav-nexus-title">Radiant Nexus</span>
-              <span className="nav-nexus-sub">Data Lake</span>
+              <span className="nav-nexus-sub">Data Foundation</span>
             </div>
           )}
 

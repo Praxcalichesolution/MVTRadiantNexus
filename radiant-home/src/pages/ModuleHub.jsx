@@ -1,4 +1,4 @@
-import { ExternalLink, CheckCircle, XCircle, AlertTriangle, Database,
+import { ExternalLink, CheckCircle, XCircle, AlertTriangle, Activity, Database,
          TrendingUp, BarChart2, Shield, Lock, Star } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import './ModuleHub.css'
@@ -11,7 +11,7 @@ const MODULE_META = {
     borderColor: 'rgba(6,182,212,0.4)',
     status: 'online',
     required: true,
-    tagline: 'Central Data Lake',
+    tagline: 'Central Data Foundation',
     description: 'The foundational data ingestion and transformation layer. Nexus connects all external source systems, normalises data into the canonical model, and serves live feeds to every downstream Radiant module.',
     stats: [
       { label: 'PIPELINES', value: '12' },
@@ -67,6 +67,22 @@ const MODULE_META = {
       { label: 'STATUS', value: 'Not Deployed' },
     ],
     features: ['Credit limit management', 'Breach detection', 'Counterparty analytics', 'Pre-deal credit check'],
+  },
+  risk: {
+    icon: Activity,
+    color: '#e56f8f',
+    dimColor: 'rgba(229,116,139,0.12)',
+    borderColor: 'rgba(229,111,143,0.3)',
+    status: 'offline',
+    required: false,
+    tagline: 'Risk',
+    description: 'Centralized positions and market data monitoring with exposure views, limit context, and intraday risk workflows driven from the same shared foundation.',
+    stats: [
+      { label: 'POSITIONS', value: 'â€”' },
+      { label: 'MARKETS', value: 'â€”' },
+      { label: 'STATUS', value: 'Not Deployed' },
+    ],
+    features: ['Position monitoring', 'Market data integration', 'Risk limit tracking', 'Scenario context'],
   },
 }
 
@@ -166,12 +182,12 @@ export default function ModuleHub() {
           <div className="eco-node eco-node--nexus">
             <Database size={14} />
             <span className="eco-node-label">Radiant – Nexus</span>
-            <span className="eco-node-sub">Data Lake</span>
+            <span className="eco-node-sub">Data Foundation</span>
           </div>
           <div className="eco-arrow">→</div>
           <div className="eco-node eco-node--modules">
             <span className="eco-node-label">Application Modules</span>
-            <span className="eco-node-sub">MVT · Trader Desk · Credit</span>
+            <span className="eco-node-sub">MVT · Trader Desk · Credit · Risk</span>
           </div>
         </div>
       </div>

@@ -8,6 +8,8 @@ const W = 1120, H = 775
 const NX = 540, NY = 350, NR = 56   // Nexus center
 const AI_BUS_Y = 628
 const AI_NODE_Y = 678
+const MODULE_NODE_WIDTH = 176
+const MODULE_NODE_HALF = MODULE_NODE_WIDTH / 2
 
 // ── Status colours ─────────────────────────────────────────
 const SC = {
@@ -56,9 +58,10 @@ const LLM_NODES = [
 
 // ── Platform modules ───────────────────────────────────────
 const MODULES = [
-  { id:'m1', label:'MVT',    fullName:'Molecular Value Tracker', x:960, y:160, status:'safe',    color:'#a78bfa', icon:'mvt',    outputTo:['s1','s2'] },
-  { id:'m2', label:'Trader', fullName:'Trader Desk',             x:960, y:340, status:'warn',    color:'#f97316', icon:'trader', outputTo:['s1','s2'] },
-  { id:'m3', label:'Credit', fullName:'Credit Management',       x:960, y:520, status:'safe',    color:'#22d3ee', icon:'credit', outputTo:['s1'] },
+  { id:'m1', label:'Segment P&L', fullName:'Segment Profit & Loss', x:960, y:150, status:'safe', color:'#a78bfa', icon:'mvt', outputTo:['s1','s2'] },
+  { id:'m2', label:'Trader', fullName:'Trader Desk',             x:960, y:285, status:'warn',    color:'#f97316', icon:'trader', outputTo:['s1','s2'] },
+  { id:'m3', label:'Credit', fullName:'Credit Management',       x:960, y:420, status:'safe',    color:'#22d3ee', icon:'credit', outputTo:['s1'] },
+  { id:'m4', label:'Risk',   fullName:'Positions & Market Data', x:960, y:555, status:'safe',    color:'#e56f8f', icon:'risk',   outputTo:['s1'] },
 ]
 
 const VALUE_PROPS = [
@@ -144,6 +147,14 @@ function NodeIcon({ type, cx, cy, color }) {
       <line x1={0} y1={-1} x2={0} y2={4} stroke={s} strokeWidth={1.5}/>
       <line x1={-2} y1={1} x2={2} y2={1} stroke={s} strokeWidth={1.5}/>
     </g>
+    case 'risk':    return <g transform={`translate(${cx},${cy})`}>
+      <polyline points={'-8,3 -4,-2 -1,1 3,-5 8,-1'} fill="none" stroke={s} strokeWidth={1.4}/>
+      <circle cx={-8} cy={3} r={1.2} fill={s}/>
+      <circle cx={-4} cy={-2} r={1.2} fill={s}/>
+      <circle cx={-1} cy={1} r={1.2} fill={s}/>
+      <circle cx={3} cy={-5} r={1.2} fill={s}/>
+      <circle cx={8} cy={-1} r={1.2} fill={s}/>
+    </g>
     case 'local-llm': return <g transform={`translate(${cx},${cy})`}>
       <rect x={-7} y={-6} width={14} height={12} rx={2} fill="none" stroke={s} strokeWidth={1.2}/>
       <line x1={-4} y1={-2} x2={4}  y2={-2} stroke={s} strokeWidth={0.9}/>
@@ -213,16 +224,16 @@ function ModuleNode({ mod, selected, onClick }) {
   const col = alive ? mod.color : SC.offline
   return (
     <g onClick={() => onClick(mod.id)} style={{ cursor:'pointer' }}>
-      <rect x={mod.x-72} y={mod.y-30} width={144} height={60} rx={8}
+      <rect x={mod.x - MODULE_NODE_HALF} y={mod.y-30} width={MODULE_NODE_WIDTH} height={60} rx={8}
             fill="#1e293b" stroke={selected ? col : '#334155'} strokeWidth={selected ? 2 : 1}/>
-      <rect x={mod.x-72} y={mod.y-30} width={144} height={5} rx={2} fill={col} opacity={alive ? 0.8 : 0.3}/>
+      <rect x={mod.x - MODULE_NODE_HALF} y={mod.y-30} width={MODULE_NODE_WIDTH} height={5} rx={2} fill={col} opacity={alive ? 0.8 : 0.3}/>
       {/* Icon */}
-      <NodeIcon type={mod.icon} cx={mod.x-40} cy={mod.y+5} color={col}/>
+      <NodeIcon type={mod.icon} cx={mod.x-50} cy={mod.y+5} color={col}/>
       {/* Labels */}
-      <text x={mod.x-18} y={mod.y-8}  fill="#f1f5f9" fontSize={12.8} fontWeight="700">{mod.label}</text>
-      <text x={mod.x-18} y={mod.y+8}  fill="#90a4ba" fontSize={10}>{mod.fullName}</text>
+      <text x={mod.x-28} y={mod.y-8}  fill="#f1f5f9" fontSize={12.2} fontWeight="700">{mod.label}</text>
+      <text x={mod.x-28} y={mod.y+8}  fill="#90a4ba" fontSize={9.3}>{mod.fullName}</text>
       {/* Status */}
-      <circle cx={mod.x+60} cy={mod.y-18} r={4.5} fill={col}>
+      <circle cx={mod.x+76} cy={mod.y-18} r={4.5} fill={col}>
         {alive && <animate attributeName="opacity" values="0.35;1;0.35" dur="1.9s" repeatCount="indefinite"/>}
       </circle>
       {/* Output arrow badge */}
@@ -251,7 +262,7 @@ function NexusNode({ count }) {
                           from={`0 ${NX} ${NY}`} to={`360 ${NX} ${NY}`} dur="9s" repeatCount="indefinite"/>
       </circle>
       <text x={NX} y={NY-12} fill="#06b6d4" fontSize={16} fontWeight="800" textAnchor="middle" letterSpacing="0.1em">NEXUS</text>
-      <text x={NX} y={NY+5}  fill="#b3c5d7" fontSize={11} textAnchor="middle">Data Lake</text>
+      <text x={NX} y={NY+5}  fill="#b3c5d7" fontSize={11} textAnchor="middle">Data Foundation</text>
       <text x={NX} y={NY+20} fill="#8fa2b8" fontSize={10}  textAnchor="middle">{count.toLocaleString()} rec/s</text>
     </g>
   )
@@ -360,7 +371,7 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
   // nexus → module  (right edge of nexus → left edge of module box)
   const outPaths = MODULES.map(m => ({
     id:  `out-${m.id}`,
-    d:   curve(NX + NR, NY, m.x - 72, m.y),
+    d:   curve(NX + NR, NY, m.x - MODULE_NODE_HALF, m.y),
     col: m.status !== 'offline' ? m.color : SC.offline,
     dash: m.status === 'offline',
     // offline still shows slow grey dashed dots
@@ -373,7 +384,7 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
   const writePaths = MODULES.filter(m => m.outputTo.length > 0 && m.status !== 'offline').map(m => ({
     id:  `wb-${m.id}`,
     // arc going below — control points dip down
-    d:   `M ${m.x - 72} ${m.y + 10} C ${NX + 80} ${m.y + 60}, ${NX - 80} ${NY + 90}, ${NX - NR} ${NY + 15}`,
+    d:   `M ${m.x - MODULE_NODE_HALF} ${m.y + 10} C ${NX + 80} ${m.y + 60}, ${NX - 80} ${NY + 90}, ${NX - NR} ${NY + 15}`,
     col: '#f97316',
     packets: [0.1, 0.6],
     dur: 2.6 + MODULES.indexOf(m) * 0.3,
@@ -411,7 +422,7 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
             </button>
           )}
           {!embedded ? <h1 className="page-title">Live Architecture</h1> : null}
-          <p className="page-sub">Real-time data flow · Radiant Nexus data lake · bidirectional pipeline view</p>
+          <p className="page-sub">Real-time data flow · Radiant Nexus data foundation · bidirectional pipeline view</p>
         </div>
         <div className="eco-header-actions">
           <div className="eco-legend">
@@ -481,9 +492,9 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
                   {/* Nexus â†’ External LLM (purple) */}
                   <path id="ai-nex-ext"    d={`M 560 ${NY+NR} C 560 560, 760 605, 760 ${AI_NODE_Y - 17}`} fill="none"/>
                   {/* Radiant Platform â†’ Local LLM (green, from left edge of platform box) */}
-                  <path id="ai-plat-local" d={`M 844 370 C 750 470, 600 590, 430 ${AI_NODE_Y - 17}`} fill="none"/>
+                  <path id="ai-plat-local" d={`M 844 350 C 750 460, 600 585, 430 ${AI_NODE_Y - 17}`} fill="none"/>
                   {/* Radiant Platform â†’ External LLM (purple, from bottom of platform box) */}
-                  <path id="ai-plat-ext"   d={`M 972 648 C 972 664, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`} fill="none"/>
+                  <path id="ai-plat-ext"   d={`M 972 618 C 972 646, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`} fill="none"/>
                 </defs>
 
                 {/* â”€â”€ OVERARCHING BOX: Source / External Systems â”€â”€ */}
@@ -499,10 +510,10 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
                 <text x={666} y={50} fill="#d86b1f" fontSize={14.5} fontWeight="800" letterSpacing="0.16em" textAnchor="middle" opacity={0.95}>RADIANT PLATFORM</text>
 
                 {/* â”€â”€ Radiant Platform inner container â”€â”€ */}
-                <rect x={844} y={48} width={256} height={600} rx={12}
+                <rect x={844} y={48} width={256} height={570} rx={12}
                       fill="rgba(216,107,31,0.08)" stroke="rgba(216,107,31,0.52)" strokeWidth={1.7} strokeDasharray="6 4" filter="url(#zoneGlowViolet)"/>
-                <line x1={893} y1={170} x2={893} y2={530} stroke="rgba(216,107,31,0.16)" strokeWidth={1} strokeDasharray="4 4"/>
-                {[170,345,530].map(y => <line key={y} x1={893} y1={y} x2={891} y2={y} stroke="rgba(216,107,31,0.38)" strokeWidth={2}/>)}
+                <line x1={893} y1={150} x2={893} y2={555} stroke="rgba(216,107,31,0.16)" strokeWidth={1} strokeDasharray="4 4"/>
+                {[150,285,420,555].map(y => <line key={y} x1={893} y1={y} x2={891} y2={y} stroke="rgba(216,107,31,0.38)" strokeWidth={2}/>)}
 
                 {/* â”€â”€ Connection lines: sources â†’ nexus â”€â”€ */}
                 {inPaths.map(p => (
@@ -531,9 +542,9 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
                       fill="none" stroke="#10b981" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
                 <path d={`M 560 ${NY+NR} C 560 560, 760 605, 760 ${AI_NODE_Y - 17}`}
                       fill="none" stroke="#8b5cf6" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
-                <path d={`M 844 370 C 750 470, 600 590, 430 ${AI_NODE_Y - 17}`}
+                <path d={`M 844 350 C 750 460, 600 585, 430 ${AI_NODE_Y - 17}`}
                       fill="none" stroke="#10b981" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
-                <path d={`M 972 648 C 972 664, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`}
+                <path d={`M 972 618 C 972 646, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`}
                       fill="none" stroke="#8b5cf6" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
                 {/* â”€â”€ AI zone separator & bus â”€â”€ */}
                 <rect x={230} y={AI_BUS_Y} width={882} height={124} rx={0}
@@ -546,7 +557,7 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
                 <line x1={540} y1={NY+NR+2} x2={540} y2={AI_BUS_Y - 2}
                       stroke="rgba(99,102,241,0.15)" strokeWidth={1} strokeDasharray="4 5"/>
                 {/* â”€â”€ Connector stub from Platform container down to bus â”€â”€ */}
-                <line x1={972} y1={648} x2={972} y2={AI_BUS_Y - 2}
+                <line x1={972} y1={618} x2={972} y2={AI_BUS_Y - 2}
                       stroke="rgba(99,102,241,0.15)" strokeWidth={1}/>
 
                 <g transform="translate(376 583)">
@@ -617,7 +628,7 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
                     <text x={n.x-20} y={AI_NODE_Y-6}  fill="#f1f5f9" fontSize={11.5} fontWeight="700">{n.label}</text>
                     <text x={n.x-20} y={AI_NODE_Y+9}  fill="#8fa2b8" fontSize={9.2}>{n.sub}</text>
                     <text x={n.x} y={AI_NODE_Y+30} fill={n.color} fontSize={7.8} textAnchor="middle" opacity={0.78}>
-                      Nexus Â· MVT Â· Trader Â· Credit
+                      Nexus Â· Segment P&L Â· Trader Â· Credit Â· Risk
                     </text>
                   </g>
                 ))}
@@ -696,9 +707,9 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
             {/* Nexus → External LLM (purple) */}
             <path id="ai-nex-ext"    d={`M 560 ${NY+NR} C 560 560, 760 605, 760 ${AI_NODE_Y - 17}`} fill="none"/>
             {/* Radiant Platform → Local LLM (green, from left edge of platform box) */}
-            <path id="ai-plat-local" d={`M 844 370 C 750 470, 600 590, 430 ${AI_NODE_Y - 17}`} fill="none"/>
+            <path id="ai-plat-local" d={`M 844 350 C 750 460, 600 585, 430 ${AI_NODE_Y - 17}`} fill="none"/>
             {/* Radiant Platform → External LLM (purple, from bottom of platform box) */}
-            <path id="ai-plat-ext"   d={`M 972 648 C 972 664, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`} fill="none"/>
+            <path id="ai-plat-ext"   d={`M 972 618 C 972 646, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`} fill="none"/>
           </defs>
 
           {/* ── OVERARCHING BOX: Source / External Systems ── */}
@@ -716,10 +727,10 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
           {/* ── Inner label: Radiant – Nexus ── */}
 
           {/* ── Radiant Platform inner container ── */}
-          <rect x={844} y={48} width={256} height={600} rx={12}
+          <rect x={844} y={48} width={256} height={570} rx={12}
                 fill="rgba(216,107,31,0.08)" stroke="rgba(216,107,31,0.52)" strokeWidth={1.7} strokeDasharray="6 4" filter="url(#zoneGlowViolet)"/>
-          <line x1={893} y1={170} x2={893} y2={530} stroke="rgba(167,139,250,0.12)" strokeWidth={1} strokeDasharray="4 4"/>
-          {[170,345,530].map(y => <line key={y} x1={893} y1={y} x2={891} y2={y} stroke="rgba(167,139,250,0.28)" strokeWidth={2}/>)}
+          <line x1={893} y1={150} x2={893} y2={555} stroke="rgba(167,139,250,0.12)" strokeWidth={1} strokeDasharray="4 4"/>
+          {[150,285,420,555].map(y => <line key={y} x1={893} y1={y} x2={891} y2={y} stroke="rgba(167,139,250,0.28)" strokeWidth={2}/>)}
 
           {/* ── Connection lines: sources → nexus ── */}
           {inPaths.map(p => (
@@ -748,9 +759,9 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
                 fill="none" stroke="#10b981" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
           <path d={`M 560 ${NY+NR} C 560 560, 760 605, 760 ${AI_NODE_Y - 17}`}
                 fill="none" stroke="#8b5cf6" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
-          <path d={`M 844 370 C 750 470, 600 590, 430 ${AI_NODE_Y - 17}`}
+          <path d={`M 844 350 C 750 460, 600 585, 430 ${AI_NODE_Y - 17}`}
                 fill="none" stroke="#10b981" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
-          <path d={`M 972 648 C 972 664, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`}
+          <path d={`M 972 618 C 972 646, 880 ${AI_NODE_Y - 17}, 760 ${AI_NODE_Y - 17}`}
                 fill="none" stroke="#8b5cf6" strokeWidth={0.8} opacity={0.18} strokeDasharray="5 5"/>
           {/* ── AI zone separator & bus ── */}
           <rect x={230} y={AI_BUS_Y} width={882} height={124} rx={0}
@@ -763,7 +774,7 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
           <line x1={540} y1={NY+NR+2} x2={540} y2={AI_BUS_Y - 2}
                 stroke="rgba(99,102,241,0.15)" strokeWidth={1} strokeDasharray="4 5"/>
           {/* ── Connector stub from Platform container down to bus ── */}
-          <line x1={972} y1={648} x2={972} y2={AI_BUS_Y - 2}
+          <line x1={972} y1={618} x2={972} y2={AI_BUS_Y - 2}
                 stroke="rgba(99,102,241,0.15)" strokeWidth={1}/>
 
           <g transform="translate(30 662)">
@@ -869,7 +880,7 @@ export default function Ecosystem({ embedded = false, onClose = null }) {
               <text x={n.x-20} y={AI_NODE_Y+9}  fill="#8fa2b8" fontSize={9.2}>{n.sub}</text>
               {/* "Used by all modules" annotation */}
               <text x={n.x} y={AI_NODE_Y+30} fill={n.color} fontSize={7.8} textAnchor="middle" opacity={0.78}>
-                Nexus · MVT · Trader · Credit
+                Nexus · Segment P&L · Trader · Credit · Risk
               </text>
             </g>
           ))}

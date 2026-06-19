@@ -107,7 +107,7 @@ export default function Dashboard() {
           <h1 className="page-title">Nexus Medallion Command</h1>
           <p className="page-sub">
             RightAngle is the entry point into Bronze. Silver normalizes the business model.
-            Gold serves MVT, Trader, and Credit.
+            Gold serves Segment P&L, Trader, Credit, and Risk.
           </p>
         </div>
         <div className="page-actions">
@@ -129,7 +129,7 @@ export default function Dashboard() {
               and every downstream module keeps lineage back to source.
             </h2>
             <p className="hero-summary">
-              Confirmed raw RightAngle objects in <code>MVT_datalake</code>: <code>dbo.RA_Trades</code>,
+              Confirmed raw RightAngle objects in <code>MVT_datafoundation</code>: <code>dbo.RA_Trades</code>,
               <code> dbo.RA_Schedules</code>, <code>dbo.RA_Invoices</code>, <code>dbo.RA_Positions</code>,
               and <code>dbo.RA_RiskMetrics</code>.
             </p>
@@ -156,7 +156,7 @@ export default function Dashboard() {
               <div className="hero-node hero-node--gold">
                 <span className="hero-node-label">Gold</span>
                 <strong>Module marts</strong>
-                <span>MVT, Trader, Credit</span>
+                <span>Segment P&amp;L, Trader, Credit, Risk</span>
               </div>
             </div>
           </div>

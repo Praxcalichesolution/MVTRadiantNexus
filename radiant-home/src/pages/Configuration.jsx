@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Save, RotateCcw, ExternalLink, CheckCircle, XCircle,
-         Eye, EyeOff, Database, TrendingUp, BarChart2, Shield } from 'lucide-react'
+         Eye, EyeOff, Activity, Database, TrendingUp, BarChart2, Shield } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import './Configuration.css'
 
@@ -9,6 +9,7 @@ const MODULE_ICONS = {
   mvt:    { icon: TrendingUp, color: 'var(--accent-2)' },
   trader: { icon: BarChart2, color: 'var(--accent-3)'  },
   credit: { icon: Shield,    color: 'var(--text-muted)'},
+  risk:   { icon: Activity,  color: 'var(--risk-warn)' },
 }
 
 function ModuleConfigRow({ moduleKey, config, onUpdate }) {
@@ -125,8 +126,8 @@ export default function Configuration() {
 
       <div className="config-section">
         <div className="config-section-header">
-          <h2 className="config-section-title">Nexus Data Lake Settings</h2>
-          <p className="config-section-sub">Database connection and data model configuration for the central data lake.</p>
+          <h2 className="config-section-title">Nexus Data Foundation Settings</h2>
+          <p className="config-section-sub">Database connection and data model configuration for the central data foundation.</p>
         </div>
         <div className="config-form">
           <div className="form-row">

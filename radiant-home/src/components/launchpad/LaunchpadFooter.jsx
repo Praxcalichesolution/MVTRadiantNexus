@@ -7,7 +7,7 @@ export default function LaunchpadFooter() {
             Platform Summary
           </p>
           <h2 className="mt-3 max-w-3xl font-display text-3xl text-slate-50">
-            One platform for ingestion, intelligence, movement, trading, and risk.
+            One platform for ingestion, segment P&amp;L, trading, credit, and risk.
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">
             Radiant helps energy enterprises stop stitching together separate tools for data,
@@ -19,8 +19,8 @@ export default function LaunchpadFooter() {
         <div className="grid gap-3">
           {[
             'Radiant Nexus centralizes ingestion, governance, and AI context.',
-            'Radiant MVT adds verifiable shipment traceability with parcel-level P&L insight.',
-            'Radiant Trader and Credit Monitoring extend that same context to front-office and risk teams.',
+            'Radiant Segment P&L adds margin visibility with segment-level reconciliation and attribution.',
+            'Radiant Trader, Credit, and Risk extend that same context to front-office and control teams.',
           ].map((line) => (
             <div
               key={line}

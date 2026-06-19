@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  Activity,
   ArrowRight,
   Bot,
   ChartCandlestick,
@@ -7,7 +8,7 @@ import {
   Layers3,
   Sparkles,
   ScanSearch,
-  ShieldAlert,
+  Shield,
   ShipWheel,
 } from 'lucide-react'
 import calicheLogo from '../assets/caliche-logo.png'
@@ -43,8 +44,8 @@ const MODULES = [
   },
   {
     key: 'mvt',
-    name: 'Radiant MVT',
-    subtitle: 'Movement + Traceability',
+    name: 'Radiant Segment P&L',
+    subtitle: 'Segment + Margin Intelligence',
     icon: ShipWheel,
     stroke: '#4fd1bb',
     glow: '0 0 30px rgba(79, 209, 187, 0.32)',
@@ -52,18 +53,18 @@ const MODULES = [
     cardBg:
       'linear-gradient(180deg, rgba(8,40,44,0.98) 0%, rgba(7,18,31,0.99) 100%)',
     accentBg: 'rgba(79, 209, 187, 0.14)',
-    cta: 'TRACK MVT',
-    detailTitle: 'RADIANT MVT - Physical Operations',
+    cta: 'VIEW P&L',
+    detailTitle: 'RADIANT SEGMENT P&L - Commercial Performance',
     detail:
-      'Radiant MVT supports shipment movement, verification, and traceability with parcel, trade, and transaction-level P&L visibility for operations teams.',
+      'Radiant Segment P&L gives teams segment-level profit and loss visibility across physical and commercial activity, with reconciled inputs, attribution logic, and drilldowns that explain margin movement.',
     features: [
-      'Shipment tracking',
-      'Verification logic',
-      'Traceable P&L',
-      'Movement exceptions',
+      'Segment-level P&L views',
+      'Margin attribution',
+      'Trade-to-segment reconciliation',
+      'Variance monitoring',
     ],
-    ai: ['Blockchain verification', 'Exception alerts', 'Parcel-level P&L'],
-    capsule: ['SHIPMENT TRACKING', 'VERIFICATION LOGIC'],
+    ai: ['P&L anomaly alerts', 'Margin drivers', 'Segment forecasting'],
+    capsule: ['SEGMENT P&L', 'MARGIN ATTRIBUTION'],
   },
   {
     key: 'trader',
@@ -93,7 +94,7 @@ const MODULES = [
     key: 'credit',
     name: 'Radiant Credit',
     subtitle: 'Risk + Exposure',
-    icon: ShieldAlert,
+    icon: Shield,
     stroke: '#d86b1f',
     glow: '0 0 30px rgba(216, 107, 31, 0.3)',
     ring: 'rgba(216, 107, 31, 0.52)',
@@ -113,9 +114,33 @@ const MODULES = [
     ai: ['Anomaly detection', 'Risk alerts', 'Decision support'],
     capsule: ['EXPOSURE TRACKING', 'COUNTERPARTY WATCHLISTS'],
   },
+  {
+    key: 'risk',
+    name: 'Radiant Risk',
+    subtitle: 'Positions + Market Data',
+    icon: Activity,
+    stroke: '#e56f8f',
+    glow: '0 0 30px rgba(229, 111, 143, 0.28)',
+    ring: 'rgba(229, 111, 143, 0.48)',
+    cardBg:
+      'linear-gradient(180deg, rgba(50,19,33,0.98) 0%, rgba(8,17,31,0.99) 100%)',
+    accentBg: 'rgba(229, 111, 143, 0.14)',
+    cta: 'OPEN RISK',
+    detailTitle: 'RADIANT RISK - Positions & Market Data',
+    detail:
+      'Radiant Risk brings together position exposure, market data, and risk measures so teams can monitor intraday changes, challenge limits, and react faster from one shared operating surface.',
+    features: [
+      'Position exposure views',
+      'Market data integration',
+      'Risk limit monitoring',
+      'Intraday scenario context',
+    ],
+    ai: ['Exposure alerts', 'Market moves', 'Limit utilization'],
+    capsule: ['POSITIONS & RISK', 'MARKET DATA'],
+  },
 ]
 
-const NAV_ITEMS = ['DASHBOARD', 'DATA LAKE', 'TRADING', 'RISK', 'SETTINGS']
+const NAV_ITEMS = ['DASHBOARD', 'DATA FOUNDATION', 'TRADING', 'RISK', 'SETTINGS']
 
 function ModuleGlyph({ icon: Icon, stroke, accentBg }) {
   return (
@@ -205,7 +230,7 @@ export default function Launchpad() {
                   key={item}
                   className="launchpad-nav__item"
                   onClick={
-                    item === 'DATA LAKE'
+                    item === 'DATA FOUNDATION'
                       ? () => navigate('ecosystem')
                       : item === 'SETTINGS'
                         ? () => setConfigOpen(true)
@@ -223,8 +248,8 @@ export default function Launchpad() {
               <p className="launchpad-intel__eyebrow">CALICHE SOLUTIONS</p>
               <h2>One-stop energy command center</h2>
               <p>
-                Nexus unifies the data layer, then launches movement, trading, and
-                credit intelligence from one AI-assisted surface.
+                Nexus unifies the data layer, then launches segment P&amp;L, trading,
+                credit, and risk intelligence from one AI-assisted surface.
               </p>
               <button
                 className="launchpad-intel__cta"
@@ -236,7 +261,7 @@ export default function Launchpad() {
             </div>
 
             <div className="launchpad-intel__map">
-              <p className="launchpad-intel__label">4 CONNECTED MODULES</p>
+              <p className="launchpad-intel__label">{`${MODULES.length} CONNECTED MODULES`}</p>
               <div className="launchpad-intel__flow">
                 {MODULES.map((module, index) => (
                   <div

@@ -135,6 +135,7 @@
 .launchpad-intel__flow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px;
 }
@@ -332,10 +333,10 @@
 
 .launchpad-tiles {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 10px;
   min-width: 0;
-  align-items: stretch;
 }
 
 .launchpad-tile {

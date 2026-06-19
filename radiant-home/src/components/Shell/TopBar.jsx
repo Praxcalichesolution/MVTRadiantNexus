@@ -3,7 +3,6 @@ import { useApp } from '../../context/AppContext'
 import './TopBar.css'
 
 const PORTAL_KPIS = [
-  { label: 'MODULES LIVE',     value: '3 / 4', color: 'var(--risk-safe)'  },
   { label: 'ACTIVE PIPELINES', value: '12',    color: 'var(--accent)'     },
   { label: 'DATA SOURCES',     value: '8',     color: 'var(--accent-2)'   },
   { label: 'OPEN ALERTS',      value: '3',     color: 'var(--risk-warn)'  },
@@ -18,11 +17,17 @@ const NEXUS_KPIS = [
 
 export default function TopBar() {
   const { setNavCollapsed, setCopilotOpen,
-          activeProvider, theme, toggleTheme, appSection, exitNexus, currentScreen } = useApp()
+          activeProvider, theme, toggleTheme, appSection, exitNexus, currentScreen, moduleConfig } = useApp()
 
   const isNexus = appSection === 'nexus'
   const isPortalLaunchpad = appSection === 'portal' && currentScreen === 'launchpad'
-  const kpis = isNexus ? NEXUS_KPIS : PORTAL_KPIS
+  const liveModules = Object.values(moduleConfig).filter((cfg) => cfg.enabled).length
+  const totalModules = Object.keys(moduleConfig).length
+  const portalKpis = [
+    { label: 'MODULES LIVE', value: `${liveModules} / ${totalModules}`, color: 'var(--risk-safe)' },
+    ...PORTAL_KPIS,
+  ]
+  const kpis = isNexus ? NEXUS_KPIS : portalKpis
 
   return (
     <header className={`topbar ${isPortalLaunchpad ? 'topbar--launchpad' : ''}`}>
@@ -57,7 +62,7 @@ export default function TopBar() {
         {isPortalLaunchpad ? (
           <div className="topbar-focus-banner">
             <span className="topbar-focus-label">Platform model</span>
-            <span className="topbar-focus-value">Radiant Nexus is required. MVT, Trader Desk, and Credit launch from the same shared data foundation.</span>
+            <span className="topbar-focus-value">Radiant Nexus is required. Segment P&amp;L, Trader Desk, Credit, and Risk launch from the same shared data foundation.</span>
           </div>
         ) : (
           kpis.map(k => (
